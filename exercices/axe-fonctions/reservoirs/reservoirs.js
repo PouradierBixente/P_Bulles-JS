@@ -1,12 +1,20 @@
 // @ts-check
 
 // TODO : importer calculateOutput depuis ../catalyseur/catalyseur.js
+import { calculateOutput } from "../catalyseur/catalyseur";
 
 /**
  * Crée un réservoir vide.
  */
 export function createReservoir(name, capacity) {
   // TODO
+  let reservoir = {
+    name: name,
+    capacity: capacity,
+    level: 0,
+    history: [],
+  };
+  return reservoir;
 }
 
 /**
@@ -15,6 +23,16 @@ export function createReservoir(name, capacity) {
  */
 export function fillReservoir(reservoir, amount) {
   // TODO
+  if (amount <= 0) throw new Error("Quantité invalide");
+
+  if (reservoir.level + amount < reservoir.capacity) {
+    reservoir.level += amount;
+    reservoir.history.push(amount);
+  } else if (reservoir.level < reservoir.capacity) {
+    reservoir.level += reservoir.capacity - reservoir.level;
+    reservoir.history.push(reservoir.capacity - reservoir.level);
+  }
+  return reservoir.level;
 }
 
 /**

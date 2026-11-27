@@ -3,15 +3,25 @@
 /**
  * Additionne un nombre variable de fragments d'énergie.
  */
+/**
+ *
+ * @param  {...number} fragments
+ * @returns {number}
+ */
 export function sumFragments(...fragments) {
   // TODO
   let number = 0;
-  for (let i of fragments) number = number + i;
+  for (let i of fragments) number += i;
   return number;
 }
 
 /**
  * Compte le nombre de fragments reçus.
+ */
+/**
+ *
+ * @param  {...number} fragments
+ * @returns {number}
  */
 export function countFragments(...fragments) {
   // TODO
@@ -20,6 +30,11 @@ export function countFragments(...fragments) {
 
 /**
  * Calcule la moyenne des fragments reçus.
+ */
+/**
+ *
+ * @param  {...number} fragments
+ * @returns {number}
  */
 export function averageFragments(...fragments) {
   // TODO
@@ -31,6 +46,12 @@ export function averageFragments(...fragments) {
 /**
  * Ajoute la somme des fragments à une valeur de base.
  */
+/**
+ *
+ * @param {number} base
+ * @param  {...number} fragments
+ * @returns {number}
+ */
 export function totalWithBase(base, ...fragments) {
   // TODO
   let number = 0;
@@ -41,6 +62,12 @@ export function totalWithBase(base, ...fragments) {
 /**
  * Construit un libellé indiquant le nombre de valeurs.
  */
+/**
+ *
+ * @param {string} name
+ * @param  {...number} values
+ * @returns {string}
+ */
 export function formulaLabel(name, ...values) {
   // TODO
   return `${name} : ${values.length} valeurs`;
@@ -49,8 +76,15 @@ export function formulaLabel(name, ...values) {
 /**
  * Prépare un résumé contenant la somme des valeurs.
  */
+/**
+ *
+ * @param {string} name
+ * @param  {...number} values
+ * @returns {string}
+ */
 export function prepareMixture(name, ...values) {
   // TODO
-  let total = countFragments(values);
+  let total = 0;
+  for (let i of values) total += i;
   return `${name} = ${total}`;
 }
