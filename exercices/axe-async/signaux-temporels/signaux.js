@@ -5,13 +5,14 @@
  */
 export function runLater(callback, delay) {
   // TODO
+  setTimeout(callback, delay);
 }
 
 /**
  * Transmet un message à un callback après un délai.
  */
 export function sendSignal(message, delay, callback) {
-
+  setTimeout(() => callback(message), delay);
 }
 
 /**
@@ -19,6 +20,7 @@ export function sendSignal(message, delay, callback) {
  */
 export function doubleLater(value, delay, callback) {
   // TODO
+  setTimeout(() => callback(value * 2), delay);
 }
 
 /**
@@ -26,4 +28,5 @@ export function doubleLater(value, delay, callback) {
  */
 export function delayedStatus(name, delay, callback) {
   // TODO
+  setTimeout(() => callback(`${name} prêt`), delay);
 }

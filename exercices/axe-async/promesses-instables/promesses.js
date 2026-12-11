@@ -5,6 +5,7 @@
  */
 export function createSignal(message) {
   // TODO
+  return new Promise(message);
 }
 
 /**
